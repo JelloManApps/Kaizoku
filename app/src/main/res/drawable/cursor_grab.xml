@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Hot-magenta outer neon glow to signal active Grab-Scroll mode -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#40FF2EE6" />
+        </shape>
+    </item>
+    <!-- Crisp magenta ring with obsidian interior -->
+    <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp">
+        <shape android:shape="oval">
+            <solid android:color="#D9050508" />
+            <stroke android:width="2.5dp" android:color="#FF2EE6" />
+        </shape>
+    </item>
+    <!-- Electric cyan grip center dot -->
+    <item android:left="7dp" android:top="7dp" android:right="7dp" android:bottom="7dp">
+        <shape android:shape="oval">
+            <solid android:color="#00E5FF" />
+        </shape>
+    </item>
+</layer-list>

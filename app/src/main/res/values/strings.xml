@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kaizoku</string>
+    <string name="new_tab_title">Home</string>
+    <string name="url_bar_hint">Search or enter website address…</string>
+    <string name="home_col_bookmarks">BOOKMARKS</string>
+    <string name="home_col_discover">DISCOVER  ·  FMHY</string>
+    <string name="home_tab_all">ALL</string>
+    <string name="home_tab_live_tv">LIVE TV</string>
+    <string name="home_tab_live_sports">LIVE SPORTS</string>
+    <string name="home_hint_long_press">OK to open  ·  Hold OK to bookmark</string>
+    <string name="home_empty_bookmarks">No bookmarks yet.\nHold OK on any site (or click ★) to pin it here.</string>
+    <string name="home_empty_discover">Syncing starred Live TV &amp; Sports from FMHY…</string>
+    <string name="home_last_updated_never">Syncing directory…</string>
+    <string name="btn_add_url">+ URL</string>
+    <string name="btn_reset_bookmarks">RESET</string>
+    <string name="btn_close_others">Close Others</string>
+    <string name="btn_close">Close</string>
+    <string name="btn_go">Go</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="rename_bookmark_title">RENAME BOOKMARK</string>
+    <string name="rename_bookmark_hint">Enter custom bookmark name…</string>
+    <string name="btn_install">Install</string>
+    <string name="btn_browse_amo">Browse Firefox Add-ons</string>
+    <string name="btn_open_dashboard">Dashboard</string>
+
+    <string name="extensions_title">EXTENSIONS &amp; ADD-ONS</string>
+    <string name="extensions_installed_header">INSTALLED</string>
+    <string name="extensions_install_header">INSTALL MORE ADD-ONS</string>
+    <string name="extensions_url_hint">Paste addons.mozilla.org URL, slug (e.g. darkreader), or .xpi link…</string>
+
+    <string name="settings_title">SETTINGS</string>
+    <string name="settings_section_browser">BROWSER</string>
+    <string name="settings_section_cursor">REMOTE CURSOR  ·  ◄ / ► TO ADJUST</string>
+    <string name="settings_section_privacy">PRIVACY &amp; FILTERS</string>
+    <string name="settings_desktop_mode">Request Desktop Sites</string>
+    <string name="settings_auto_hide_bar">Auto-Hide Top Bar While Browsing</string>
+    <string name="settings_right_scrollbar">Right-Edge Page Scrollbar</string>
+    <string name="settings_edge_auto_scroll">Slow Max-Edge Screen Auto-Scroll</string>
+    <string name="settings_block_popups">Block Unrequested Background Popups</string>
+    <string name="settings_block_webrtc_p2p">Block WebRTC P2P Leeching (Restart)</string>
+    <string name="settings_search_engine">Default Search Engine</string>
+    <string name="settings_channel_keys">CH+ / CH− Remote Keys</string>
+    <string name="settings_doh_provider">DNS-over-HTTPS (Bypass ISP Blocks)</string>
+
+    <string name="phone_send_title">PHONE COMPANION  ·  QR</string>
+    <string name="phone_send_subtitle">Scan on the same Wi-Fi to send links or backup &amp; restore Kaizoku:</string>
+    <string name="phone_send_listening">Local server active only while this window is open</string>
+
+    <string name="page_tools_title">PAGE TOOLS</string>
+    <string name="tools_switch_mirror">Switch to Next Mirror</string>
+    <string name="tools_video_fit">Video Screen Fit (Crop Black Bars)</string>
+    <string name="tools_video_fit_hint">◄ / ► Normal · Fill Screen · Zoom 112%</string>
+    <string name="tools_page_zoom">Page Zoom (Saved Per Site)</string>
+    <string name="tools_page_zoom_hint">◄ / ► to scale text &amp; layout cleanly</string>
+    <string name="tools_user_agent">Browser User-Agent (Per Site)</string>
+    <string name="tools_user_agent_hint">Switch to Chrome if a stream player rejects Firefox UA</string>
+    <string name="tools_blocked_elements">My uBlock Filters (This Site)</string>
+    <string name="tools_blocked_elements_hint">1-click ✕ undo for elements blocked on this site</string>
+    <string name="tools_grab_scroll">Grab / Drag-Scroll Mode</string>
+    <string name="tools_grab_scroll_hint">Use D-pad to drag horizontal carousels &amp; sliders</string>
+    <string name="tools_history">Recent History (Last 20)</string>
+    <string name="tools_history_hint">Jump straight back to recent channels &amp; streams</string>
+    <string name="tools_sleep_timer">Couch Sleep Timer</string>
+    <string name="tools_sleep_timer_hint">◄ / ► Pause video &amp; return Home so TV enters standby</string>
+    <string name="tools_send_from_phone">Phone Companion (Send Link &amp; Backup)</string>
+    <string name="tools_send_from_phone_hint">Send URLs or download/restore settings over local Wi-Fi</string>
+    <string name="history_title">RECENT HISTORY</string>
+    <string name="history_empty">No recent pages yet.\nChannels and sites you visit will appear here for 1-click resume.</string>
+    <string name="btn_clear_history">CLEAR ALL</string>
+    <string name="tools_voice_search">Voice Search</string>
+    <string name="tools_shortcuts_header">REMOTE SHORTCUTS</string>
+    <string name="tools_shortcuts_body">Red: Fullscreen · Green: Mute · Yellow: Bookmark · Blue: Grab-Scroll\nMedia ◀◀ / ▶▶ / ▶❚❚: Seek &amp; Play · Info: Tools · Prev/Next or Ctrl+Tab: Tabs</string>
+    <string name="video_osd_hint">OK Play/Pause  ·  ◀ ▶ Seek  ·  ▲ ▼ Cursor  ·  Back Exit</string>
+    <string name="grab_mode_banner">GRAB-SCROLL  ·  D-pad drags page/carousel  ·  OK or Back to exit</string>
+    <string name="settings_cursor_preset">Cursor Speed Preset</string>
+    <string name="settings_cursor_tap_step">Single-Tap Precision Step</string>
+    <string name="settings_cursor_hold_delay">Hold Delay (Before Gliding)</string>
+    <string name="settings_cursor_base_speed">Hold Glide Start Speed</string>
+    <string name="settings_cursor_max_speed">Hold Glide Max Speed</string>
+    <string name="settings_cursor_size">Cursor Pointer Size</string>
+    <string name="settings_cursor_click_mode">Cursor Click Mode</string>
+    <string name="settings_clear_on_exit">Clear Cache &amp; Cookies on Exit</string>
+    <string name="settings_manage_blocked_elements">My uBlock Filters (Per-Site Undo)</string>
+    <string name="settings_clear_now">Clear Browser Cache &amp; Cookies Now</string>
+
+    <string name="blocked_elements_title">MY UBLOCK FILTERS</string>
+    <string name="blocked_elements_loading">Loading rules from uBlock Origin…</string>
+    <string name="blocked_elements_load_failed">uBlock Origin is still starting up — please try again in a moment.</string>
+    <string name="blocked_elements_empty_site">No blocked elements for this site yet.\nHold OK on any page element to block it with uBlock.</string>
+    <string name="blocked_elements_empty_all">Your uBlock My filters list is empty.\nHold OK on any page element to block it permanently.</string>
+    <string name="blocked_elements_open_editor">Open uBlock Editor</string>
+
+    <string name="exit_title">Exit Kaizoku</string>
+    <string name="exit_message">Close all tabs and exit?</string>
+    <string name="exit_positive">Exit</string>
+</resources>

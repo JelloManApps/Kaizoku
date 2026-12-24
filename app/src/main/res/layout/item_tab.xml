@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tabRoot"
+    android:layout_width="192dp"
+    android:layout_height="match_parent"
+    android:layout_marginEnd="4dp"
+    android:background="@drawable/bg_tab_inactive"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="11dp"
+    android:paddingEnd="6dp">
+
+    <ImageView
+        android:id="@+id/ivTabAudio"
+        android:layout_width="13dp"
+        android:layout_height="13dp"
+        android:layout_marginEnd="6dp"
+        android:contentDescription="Playing audio"
+        android:src="@drawable/ic_volume_on"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvTabTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif"
+        android:singleLine="true"
+        android:text="Home"
+        android:textColor="@color/fx_text_primary"
+        android:textSize="12sp" />
+
+    <ImageView
+        android:id="@+id/btnTabClose"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="4dp"
+        android:clickable="true"
+        android:contentDescription="Close tab"
+        android:focusable="false"
+        android:padding="5dp"
+        android:src="@drawable/ic_close" />
+</LinearLayout>

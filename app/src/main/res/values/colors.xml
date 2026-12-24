@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Kaizoku (海賊) — Rainmeter Minimalist Obsidian & Neon Cyan/Magenta Palette -->
+    <color name="fx_page_bg">#050508</color>
+    <color name="fx_tab_strip_bg">#07080D</color>
+    <color name="fx_toolbar_bg">#0A0C14</color>
+    <color name="fx_surface_card">#0D101B</color>
+    <color name="fx_surface_card_hover">#14192B</color>
+    <color name="fx_tab_active_bg">#101424</color>
+    <color name="fx_tab_inactive_bg">#07080D</color>
+    <color name="fx_url_bar_bg">#080A12</color>
+
+    <color name="fx_border">#232B45</color>
+    <color name="fx_border_subtle">#161B2E</color>
+
+    <!-- Signature Neon Cyan → Violet → Magenta Spectrum -->
+    <color name="fx_accent">#00E5FF</color>
+    <color name="fx_accent_violet">#A855F7</color>
+    <color name="fx_accent_magenta">#FF2EE6</color>
+    <color name="fx_accent_blue">#00B8D4</color>
+
+    <!-- Status & Badges -->
+    <color name="fx_ublock_red">#FF2E63</color>
+    <color name="fx_ublock_badge">#E11D74</color>
+    <color name="fx_success">#00F5C4</color>
+    <color name="fx_warning">#FFD166</color>
+    <color name="fx_danger">#FF3D71</color>
+
+    <!-- Clean Editorial Typography -->
+    <color name="fx_text_primary">#F4F6FF</color>
+    <color name="fx_text_secondary">#8E96B8</color>
+    <color name="fx_text_muted">#525A7A</color>
+    <color name="fx_scrim">#D9050508</color>
+    <color name="ic_launcher_background">#050508</color>
+</resources>

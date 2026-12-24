@@ -1,0 +1,32 @@
+# Gradle & Kotlin caches
+.gradle/
+.kotlin/
+build/
+app/build/
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+captures/
+.cxx/
+.externalNativeBuild/
+
+# Local machine SDK paths & keys
+local.properties
+*.keystore
+*.jks
+
+# Built binaries (published via GitHub Releases, not committed to Git)
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp

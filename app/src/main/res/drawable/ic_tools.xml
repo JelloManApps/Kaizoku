@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Minimalist Rainmeter 2x2 Bento Quick-Tools Grid (distinct from Settings sliders) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M4.5,4.5h6v6h-6z"
+        android:strokeColor="#00E5FF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.7" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M13.5,4.5h6v6h-6z"
+        android:strokeColor="#F4F6FF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.7" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M4.5,13.5h6v6h-6z"
+        android:strokeColor="#F4F6FF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.7" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M13.5,13.5h6v6h-6z"
+        android:strokeColor="#FF2EE6"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.7" />
+</vector>

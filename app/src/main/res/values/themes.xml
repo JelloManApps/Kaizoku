@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.GeckoTVBrowser" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/fx_page_bg</item>
+        <item name="colorPrimary">@color/fx_accent</item>
+        <item name="colorAccent">@color/fx_accent_magenta</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:colorEdgeEffect">@color/fx_accent</item>
+        <item name="android:textColorHighlight">#4400E5FF</item>
+    </style>
+
+    <style name="Theme.GeckoTVBrowser.Dialog" parent="Theme.AppCompat.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.76</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+</resources>

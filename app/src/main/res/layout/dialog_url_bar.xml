@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog_panel"
+    android:orientation="vertical"
+    android:padding="22dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-light"
+        android:letterSpacing="0.18"
+        android:text="NAVIGATE OR SEARCH"
+        android:textColor="@color/fx_text_primary"
+        android:textSize="16sp" />
+
+    <View
+        android:layout_width="48dp"
+        android:layout_height="2dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_neon_divider" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/etUrlInput"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_url_bar"
+            android:hint="@string/url_bar_hint"
+            android:imeOptions="actionGo"
+            android:inputType="textUri"
+            android:paddingHorizontal="16dp"
+            android:singleLine="true"
+            android:textColor="@color/fx_text_primary"
+            android:textColorHint="@color/fx_text_muted"
+            android:textSize="15sp" />
+
+        <ImageView
+            android:id="@+id/btnUrlVoice"
+            android:layout_width="44dp"
+            android:layout_height="46dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_toolbar_btn"
+            android:clickable="true"
+            android:contentDescription="Voice search"
+            android:focusable="true"
+            android:padding="11dp"
+            android:src="@drawable/ic_mic" />
+
+        <ImageView
+            android:id="@+id/btnUrlQrSend"
+            android:layout_width="44dp"
+            android:layout_height="46dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_toolbar_btn"
+            android:clickable="true"
+            android:contentDescription="Send link from phone via QR"
+            android:focusable="true"
+            android:padding="11dp"
+            android:src="@drawable/ic_qr" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/chipDotCom"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:background="@drawable/bg_toolbar_btn"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:text=".com"
+            android:textColor="@color/fx_text_secondary"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/chipDotOrg"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_toolbar_btn"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:text=".org"
+            android:textColor="@color/fx_text_secondary"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/chipDotNet"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_toolbar_btn"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:text=".net"
+            android:textColor="@color/fx_text_secondary"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/chipClearUrl"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_toolbar_btn"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:text="Clear"
+            android:textColor="@color/fx_accent_magenta"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Instant Local Autocomplete Suggestions (Bookmarks, FMHY, Mirrors, Recent) -->
+    <LinearLayout
+        android:id="@+id/suggestionsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="vertical"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="end"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnUrlCancel"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:background="@drawable/bg_toolbar_btn"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingHorizontal="18dp"
+            android:text="@string/btn_cancel"
+            android:textColor="@color/fx_text_primary"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/btnUrlGo"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_btn_primary"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingHorizontal="24dp"
+            android:text="@string/btn_go"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

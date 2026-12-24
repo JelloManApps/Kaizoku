@@ -1,0 +1,1122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fx_page_bg">
+
+    <!-- Main Kaizoku Browser Shell: Minimalist Obsidian Chrome + Web / Rainmeter Homepage -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Top Desktop Chrome (Tab Strip + Wireframe Rainmeter Toolbar) -->
+        <LinearLayout
+            android:id="@+id/topChromeContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/fx_tab_strip_bg"
+            android:elevation="6dp"
+            android:orientation="vertical">
+
+            <!-- Row 1: Minimalist Tab Strip with Neon Active Crown -->
+            <LinearLayout
+                android:id="@+id/tabStripBar"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp"
+                android:paddingTop="4dp">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/tabStripRecycler"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:clipToPadding="false"
+                    android:overScrollMode="never" />
+
+                <ImageView
+                    android:id="@+id/btnNewTab"
+                    android:layout_width="32dp"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_toolbar_btn"
+                    android:clickable="true"
+                    android:contentDescription="New tab"
+                    android:focusable="true"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_plus" />
+
+                <TextView
+                    android:id="@+id/btnCloseOtherTabs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_toolbar_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:letterSpacing="0.06"
+                    android:paddingHorizontal="10dp"
+                    android:text="@string/btn_close_others"
+                    android:textColor="@color/fx_text_secondary"
+                    android:textSize="11sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Row 2: Thin-Stroke Wireframe Navigation & Action Dock -->
+            <LinearLayout
+                android:id="@+id/navToolbar"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:background="@color/fx_toolbar_bg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="5dp">
+
+                <ImageView
+                    android:id="@+id/btnBack"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:background="@drawable/bg_toolbar_btn"
+                    android:clickable="true"
+                    android:contentDescription="Back"
+                    android:focusable="true"
+                    android:padding="7dp"
+                    android:src="@drawable/ic_nav_back" />
+
+                <ImageView
+                    android:id="@+id/btnForward"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="4dp"
+                    android:background="@drawable/bg_toolbar_btn"
+                    android:clickable="true"
+                    android:contentDescription="Forward"
+                    android:focusable="true"
+                    android:padding="7dp"
+                    android:src="@drawable/ic_nav_forward" />
+
+                <ImageView
+                    android:id="@+id/btnReload"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="4dp"
+                    android:background="@drawable/bg_toolbar_btn"
+                    android:clickable="true"
+                    android:contentDescription="Reload"
+                    android:focusable="true"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_nav_reload" />
+
+                <ImageView
+                    android:id="@+id/btnHomeStart"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="4dp"
+                    android:background="@drawable/bg_toolbar_btn"
+                    android:clickable="true"
+                    android:contentDescription="Home"
+                    android:focusable="true"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_nav_home" />
+
+                <!-- Obsidian Address / Search Pill -->
+                <LinearLayout
+                    android:id="@+id/urlBarContainer"
+                    android:layout_width="0dp"
+                    android:layout_height="34dp"
+                    android:layout_marginHorizontal="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_url_bar"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="13dp">
+
+                    <ImageView
+                        android:id="@+id/ivSecurityIcon"
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:layout_marginEnd="8dp"
+                        android:contentDescription="Address status"
+                        android:src="@drawable/ic_search" />
+
+                    <TextView
+                        android:id="@+id/tvUrlDisplay"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-light"
+                        android:letterSpacing="0.02"
+                        android:singleLine="true"
+                        android:text="@string/url_bar_hint"
+                        android:textColor="@color/fx_text_secondary"
+                        android:textSize="13.5sp" />
+                </LinearLayout>
+
+                <!-- Wireframe Fullscreen Toggle -->
+                <ImageView
+                    android:id="@+id/btnFullscreen"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:background="@drawable/bg_toolbar_btn"
+                    android:clickable="true"
+                    android:contentDescription="Toggle fullscreen"
+                    android:focusable="true"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_fullscreen_enter" />
+
+                <!-- Wireframe Audio Unmute / Mute Toggle -->
+                <ImageView
+                    android:id="@+id/btnAudioMute"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/bg_toolbar_btn"
+                    android:clickable="true"
+                    android:contentDescription="Toggle audio"
+                    android:focusable="true"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_volume_on" />
+
+                <!-- Wireframe Bookmark Star -->
+                <ImageView
+                    android:id="@+id/btnBookmark"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/bg_toolbar_btn"
+                    android:clickable="true"
+                    android:contentDescription="Bookmark page"
+                    android:focusable="true"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_star_outline" />
+
+                <!-- Wireframe uBlock Origin Shield + Live Neon Counter -->
+                <LinearLayout
+                    android:id="@+id/btnUblock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_toolbar_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="10dp">
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:contentDescription="uBlock Origin"
+                        android:src="@drawable/ic_shield_ublock" />
+
+                    <TextView
+                        android:id="@+id/tvUblockLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0.04"
+                        android:text="uBlock"
+                        android:textColor="@color/fx_text_primary"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvUblockBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/bg_badge_red"
+                        android:paddingHorizontal="6dp"
+                        android:paddingVertical="1dp"
+                        android:textColor="#FFFFFF"
+                        android:textSize="10.5sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Wireframe Add-ons -->
+                <LinearLayout
+                    android:id="@+id/btnExtensions"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/bg_toolbar_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="10dp">
+
+                    <ImageView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:contentDescription="Add-ons"
+                        android:src="@drawable/ic_puzzle_addons" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:fontFamily="sans-serif"
+                        android:letterSpacing="0.04"
+                        android:text="Add-ons"
+                        android:textColor="@color/fx_text_primary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Wireframe Desktop / Mobile Mode -->
+                <LinearLayout
+                    android:id="@+id/btnDesktopMode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/bg_toolbar_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="10dp">
+
+                    <ImageView
+                        android:id="@+id/ivDesktopMode"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:contentDescription="Desktop mode"
+                        android:src="@drawable/ic_desktop" />
+
+                    <TextView
+                        android:id="@+id/tvDesktopMode"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0.04"
+                        android:text="Desktop"
+                        android:textColor="@color/fx_accent"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Wireframe Page Tools (Zoom, Grab-Scroll, QR Send, Voice) -->
+                <ImageView
+                    android:id="@+id/btnPageTools"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/bg_toolbar_btn"
+                    android:clickable="true"
+                    android:contentDescription="Page tools"
+                    android:focusable="true"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_tools" />
+
+                <!-- Wireframe Settings Sliders -->
+                <ImageView
+                    android:id="@+id/btnSettings"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/bg_toolbar_btn"
+                    android:clickable="true"
+                    android:contentDescription="Settings"
+                    android:focusable="true"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_settings" />
+            </LinearLayout>
+
+            <!-- Subtle Hairline + Neon Gradient Loading Bar -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="#131728">
+
+                <ProgressBar
+                    android:id="@+id/pageProgressBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:max="100"
+                    android:progressDrawable="@drawable/bg_progress_neon"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- Web Content / Kaizoku Minimalist Rainmeter Homepage Area -->
+        <FrameLayout
+            android:id="@+id/contentFrame"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- Stock GeckoView Web Content -->
+            <org.mozilla.geckoview.GeckoView
+                android:id="@+id/geckoView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+
+            <!-- Minimalist Rainmeter Page Load / SSL Error Overlay with 1-Click FMHY Mirror Switch -->
+            <FrameLayout
+                android:id="@+id/pageErrorOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/fx_page_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="520dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_dialog_panel"
+                    android:orientation="vertical"
+                    android:padding="26dp">
+
+                    <TextView
+                        android:id="@+id/tvErrorTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-light"
+                        android:letterSpacing="0.18"
+                        android:text="SITE UNREACHABLE"
+                        android:textColor="@color/fx_danger"
+                        android:textSize="17sp" />
+
+                    <View
+                        android:layout_width="56dp"
+                        android:layout_height="2dp"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/bg_neon_divider" />
+
+                    <TextView
+                        android:id="@+id/tvErrorUrl"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:ellipsize="end"
+                        android:fontFamily="monospace"
+                        android:singleLine="true"
+                        android:textColor="@color/fx_accent"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvErrorDetail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:lineSpacingExtra="4dp"
+                        android:textColor="@color/fx_text_secondary"
+                        android:textSize="13.5sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/btnErrorReload"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_btn_primary"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:paddingHorizontal="20dp"
+                            android:text="Reload"
+                            android:textColor="#FFFFFF"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnErrorTryMirror"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:layout_marginStart="10dp"
+                            android:background="@drawable/bg_toolbar_btn"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:paddingHorizontal="16dp"
+                            android:text="Try Mirror ▸"
+                            android:textColor="@color/fx_accent"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/btnErrorHome"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:layout_marginStart="10dp"
+                            android:background="@drawable/bg_toolbar_btn"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:paddingHorizontal="16dp"
+                            android:text="Home"
+                            android:textColor="@color/fx_text_primary"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- Kaizoku Minimalist Editorial Rainmeter Homepage -->
+            <LinearLayout
+                android:id="@+id/startPageContainer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_home_ambient"
+                android:orientation="vertical"
+                android:paddingHorizontal="34dp"
+                android:paddingTop="18dp"
+                android:paddingBottom="14dp">
+
+                <!-- Rainmeter Editorial Hero Row: 海賊 KAIZOKU Brand Left | Live Editorial Clock & Minimal Controls Right -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <!-- Left: Glowing 海賊 Sumi-e Mark + Tracked KAIZOKU Wordmark -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/ivKaizokuKanji"
+                            android:layout_width="86dp"
+                            android:layout_height="52dp"
+                            android:contentDescription="Kaizoku Kanji"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/kaizoku_kanji_mark" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-light"
+                                android:letterSpacing="0.30"
+                                android:text="KAIZOKU"
+                                android:textColor="@color/fx_text_primary"
+                                android:textSize="22sp" />
+
+                            <View
+                                android:layout_width="96dp"
+                                android:layout_height="2dp"
+                                android:layout_marginTop="4dp"
+                                android:background="@drawable/bg_neon_divider" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/tvStartUblockStatus"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:letterSpacing="0.10"
+                                    android:text="UBLOCK LOADING"
+                                    android:textColor="@color/fx_warning"
+                                    android:textSize="10.5sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingHorizontal="8dp"
+                                    android:text="·"
+                                    android:textColor="@color/fx_text_muted"
+                                    android:textSize="11sp" />
+
+                                <TextView
+                                    android:id="@+id/tvLastUpdated"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-light"
+                                    android:letterSpacing="0.06"
+                                    android:text="@string/home_last_updated_never"
+                                    android:textColor="@color/fx_text_secondary"
+                                    android:textSize="10.5sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Right: Minimalist Rainmeter Live Clock & Date Widget + Quick Actions -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextClock
+                            android:id="@+id/clockTime"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-thin"
+                            android:format12Hour="h:mm"
+                            android:format24Hour="HH:mm"
+                            android:letterSpacing="0.04"
+                            android:textColor="@color/fx_text_primary"
+                            android:textSize="34sp" />
+
+                        <View
+                            android:layout_width="1.5dp"
+                            android:layout_height="30dp"
+                            android:layout_marginHorizontal="12dp"
+                            android:background="@drawable/bg_neon_vertical_divider" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="20dp"
+                            android:orientation="vertical">
+
+                            <TextClock
+                                android:id="@+id/clockDay"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-medium"
+                                android:format12Hour="EEEE"
+                                android:format24Hour="EEEE"
+                                android:letterSpacing="0.18"
+                                android:textAllCaps="true"
+                                android:textColor="@color/fx_accent"
+                                android:textSize="10.5sp" />
+
+                            <TextClock
+                                android:id="@+id/clockDate"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="sans-serif-light"
+                                android:format12Hour="MMM d"
+                                android:format24Hour="MMM d"
+                                android:letterSpacing="0.18"
+                                android:textAllCaps="true"
+                                android:textColor="@color/fx_text_secondary"
+                                android:textSize="10.5sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/btnHomeAddUrl"
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_toolbar_btn"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:letterSpacing="0.12"
+                            android:paddingHorizontal="12dp"
+                            android:text="@string/btn_add_url"
+                            android:textColor="@color/fx_accent"
+                            android:textSize="11.5sp"
+                            android:textStyle="bold" />
+
+                        <ImageView
+                            android:id="@+id/btnHomeRefresh"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_toolbar_btn"
+                            android:clickable="true"
+                            android:contentDescription="Refresh FMHY links"
+                            android:focusable="true"
+                            android:padding="7dp"
+                            android:src="@drawable/ic_nav_reload" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Minimalist Borderless Category Strip with Neon Underline -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/chipAll"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:layout_marginEnd="18dp"
+                        android:background="@drawable/bg_chip_active"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:letterSpacing="0.20"
+                        android:paddingHorizontal="6dp"
+                        android:text="@string/home_tab_all"
+                        android:textColor="@color/fx_text_primary"
+                        android:textSize="11.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/chipLiveTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:layout_marginEnd="18dp"
+                        android:background="@drawable/bg_chip_inactive"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:letterSpacing="0.20"
+                        android:paddingHorizontal="6dp"
+                        android:text="@string/home_tab_live_tv"
+                        android:textColor="@color/fx_text_secondary"
+                        android:textSize="11.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/chipLiveSports"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:layout_marginEnd="18dp"
+                        android:background="@drawable/bg_chip_inactive"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:letterSpacing="0.20"
+                        android:paddingHorizontal="6dp"
+                        android:text="@string/home_tab_live_sports"
+                        android:textColor="@color/fx_text_secondary"
+                        android:textSize="11.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnResumeLast"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:layout_marginEnd="12dp"
+                        android:background="@drawable/bg_toolbar_btn"
+                        android:clickable="true"
+                        android:ellipsize="end"
+                        android:focusable="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center_vertical"
+                        android:letterSpacing="0.04"
+                        android:maxWidth="360dp"
+                        android:maxLines="1"
+                        android:paddingHorizontal="12dp"
+                        android:textColor="@color/fx_accent"
+                        android:textSize="11.5sp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-light"
+                        android:gravity="end"
+                        android:letterSpacing="0.08"
+                        android:maxLines="1"
+                        android:text="@string/home_hint_long_press"
+                        android:textColor="@color/fx_text_muted"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <!-- Razor-Thin Obsidian Hairline Divider -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="#15192B" />
+
+                <!-- Dual Columns: Bookmarks & FMHY Starred Discover -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <!-- Left Column: Bookmarks -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingBottom="6dp">
+
+                            <TextView
+                                android:id="@+id/tvFavoritesHeader"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:letterSpacing="0.20"
+                                android:text="@string/home_col_bookmarks"
+                                android:textColor="@color/fx_accent"
+                                android:textSize="11.5sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/btnClearFavorites"
+                                android:layout_width="wrap_content"
+                                android:layout_height="24dp"
+                                android:background="@drawable/bg_toolbar_btn"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:letterSpacing="0.12"
+                                android:paddingHorizontal="9dp"
+                                android:text="@string/btn_reset_bookmarks"
+                                android:textColor="@color/fx_text_secondary"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <FrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1">
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/favoritesRecycler"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:clipToPadding="false"
+                                android:paddingBottom="8dp" />
+
+                            <TextView
+                                android:id="@+id/tvEmptyFavorites"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:fontFamily="sans-serif-light"
+                                android:gravity="center"
+                                android:lineSpacingExtra="4dp"
+                                android:padding="20dp"
+                                android:text="@string/home_empty_bookmarks"
+                                android:textColor="@color/fx_text_muted"
+                                android:textSize="13sp"
+                                android:visibility="gone" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <!-- Right Column: Discover FMHY Starred -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingBottom="6dp">
+
+                            <TextView
+                                android:id="@+id/tvDiscoverHeader"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:letterSpacing="0.20"
+                                android:text="@string/home_col_discover"
+                                android:textColor="@color/fx_accent_magenta"
+                                android:textSize="11.5sp"
+                                android:textStyle="bold" />
+
+                            <ProgressBar
+                                android:id="@+id/homeLoadingSpinner"
+                                style="?android:attr/progressBarStyleSmall"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:indeterminateTint="@color/fx_accent"
+                                android:visibility="gone" />
+                        </LinearLayout>
+
+                        <FrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1">
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/discoverRecycler"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:clipToPadding="false"
+                                android:paddingBottom="8dp" />
+
+                            <TextView
+                                android:id="@+id/tvEmptyDiscover"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:fontFamily="sans-serif-light"
+                                android:gravity="center"
+                                android:padding="20dp"
+                                android:text="@string/home_empty_discover"
+                                android:textColor="@color/fx_text_muted"
+                                android:textSize="13sp"
+                                android:visibility="gone" />
+                        </FrameLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Anchored Extension Popup Overlay (Real uBlock Origin Popup / Any Add-on Popup) -->
+    <LinearLayout
+        android:id="@+id/extensionPopupContainer"
+        android:layout_width="450dp"
+        android:layout_height="560dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="86dp"
+        android:layout_marginEnd="14dp"
+        android:background="@drawable/bg_dialog_panel"
+        android:elevation="18dp"
+        android:orientation="vertical"
+        android:padding="8dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="8dp">
+
+            <TextView
+                android:id="@+id/tvPopupTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.06"
+                android:singleLine="true"
+                android:text="uBlock Origin"
+                android:textColor="@color/fx_text_primary"
+                android:textSize="13.5sp" />
+
+            <TextView
+                android:id="@+id/btnPopupOpenDashboard"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_toolbar_btn"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:text="@string/btn_open_dashboard"
+                android:textColor="@color/fx_accent"
+                android:textSize="11.5sp" />
+
+            <ImageView
+                android:id="@+id/btnClosePopup"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:background="@drawable/bg_toolbar_btn"
+                android:clickable="true"
+                android:contentDescription="Close popup"
+                android:focusable="true"
+                android:padding="6dp"
+                android:src="@drawable/ic_close" />
+        </LinearLayout>
+
+        <org.mozilla.geckoview.GeckoView
+            android:id="@+id/popupGeckoView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="4dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <!-- Right-Edge Page Scroll Rail -->
+    <LinearLayout
+        android:id="@+id/scrollRail"
+        android:layout_width="34dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="6dp"
+        android:background="@drawable/bg_scroll_rail"
+        android:elevation="10dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="4dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/btnScrollUp"
+            android:layout_width="26dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_toolbar_btn"
+            android:clickable="true"
+            android:focusable="false"
+            android:gravity="center"
+            android:text="▲"
+            android:textColor="@color/fx_accent"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/btnScrollTop"
+            android:layout_width="26dp"
+            android:layout_height="28dp"
+            android:layout_marginVertical="4dp"
+            android:clickable="true"
+            android:focusable="false"
+            android:gravity="center"
+            android:text="⤒"
+            android:textColor="@color/fx_text_secondary"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/btnScrollDown"
+            android:layout_width="26dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_toolbar_btn"
+            android:clickable="true"
+            android:focusable="false"
+            android:gravity="center"
+            android:text="▼"
+            android:textColor="@color/fx_accent_magenta"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Minimalist Rainmeter Fullscreen Video Remote OSD -->
+    <LinearLayout
+        android:id="@+id/videoOsdOverlay"
+        android:layout_width="560dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="26dp"
+        android:background="@drawable/bg_dialog_panel"
+        android:elevation="22dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="14dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/ivOsdPlayPause"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="Playback state"
+                android:src="@drawable/ic_pause" />
+
+            <TextView
+                android:id="@+id/tvOsdTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.04"
+                android:singleLine="true"
+                android:text="FULLSCREEN VIDEO"
+                android:textColor="@color/fx_text_primary"
+                android:textSize="13.5sp" />
+
+            <TextView
+                android:id="@+id/tvOsdSeekDelta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.08"
+                android:textColor="@color/fx_accent_magenta"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvOsdTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="● LIVE"
+                android:textColor="@color/fx_accent"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/osdProgressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:layout_marginTop="10dp"
+            android:max="100"
+            android:progress="100"
+            android:progressDrawable="@drawable/bg_progress_neon" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:letterSpacing="0.06"
+            android:text="@string/video_osd_hint"
+            android:textColor="@color/fx_text_muted"
+            android:textSize="10.5sp" />
+    </LinearLayout>
+
+    <!-- Active Grab-Scroll Indicator Pill -->
+    <TextView
+        android:id="@+id/grabModeBanner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="90dp"
+        android:background="@drawable/bg_dialog_panel"
+        android:elevation="24dp"
+        android:letterSpacing="0.08"
+        android:paddingHorizontal="18dp"
+        android:paddingVertical="9dp"
+        android:text="@string/grab_mode_banner"
+        android:textColor="@color/fx_accent_magenta"
+        android:textSize="11.5sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- Neon Obsidian Virtual TV Remote Mouse Pointer -->
+    <View
+        android:id="@+id/virtualCursor"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:background="@drawable/cursor_pointer"
+        android:clickable="false"
+        android:elevation="30dp"
+        android:focusable="false"
+        android:visibility="visible" />
+</FrameLayout>

@@ -1,0 +1,38 @@
+# Tuned GeckoView configuration for Hisense 65A65K (MT9612 4x ARMv7, Mali-G52, 1.78 GB RAM, Android TV 11)
+prefs:
+  # Standard media playback: autoplay, Widevine/ClearKey EME DRM, native OMX.MS hardware decoding (H.264/AV1/HEVC)
+  media.eme.enabled: true
+  media.autoplay.default: 0
+  media.autoplay.blocking_policy: 0
+  media.hardware-video-decoding.enabled: true
+  gfx.webrender.all: true
+
+  # Standard Firefox popup behavior: block automatic popups during load, allow user-clicked links & new tabs
+  dom.disable_open_during_load: true
+
+  # Allow toolbar Fullscreen button to enter fullscreen on native HTML5 video players cleanly on demand
+  full-screen-api.allow-trusted-requests-only: false
+
+  # Single-process content & lean memory/GPU/flash caps for 1.78 GB RAM + 3.1 GB free flash
+  fission.autostart: false
+  dom.ipc.processCount: 1
+  dom.ipc.processCount.webIsolated: 1
+  dom.ipc.processPrelaunch.enabled: false
+  browser.sessionhistory.max_total_viewers: 0
+  browser.cache.memory.capacity: 16384
+  browser.cache.disk.capacity: 32768
+  image.mem.surfacecache.max_size_kb: 32768
+  image.mem.surfacecache.min_expiration_ms: 15000
+
+  # Lean HLS/video RAM buffer while preserving smooth 1080p60 hardware decode
+  media.memory_cache_max_size: 16384
+  media.cache_readahead_limit: 15
+  media.cache_resume_threshold: 10
+
+  # Stop background link/DNS prefetching & speculative ad-domain preconnects on 1.5 GHz quad-core CPU
+  network.prefetch-next: false
+  network.dns.disablePrefetch: true
+  network.http.speculative-parallel-limit: 0
+
+  # Keep WebRTC enabled by default for P2P-HLS players (e.g. ntv.st/dembed.st); toggleable in Settings
+  media.peerconnection.enabled: true

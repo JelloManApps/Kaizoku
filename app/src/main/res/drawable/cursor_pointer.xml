@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Subtle outer electric neon magenta-cyan halo -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#3300E5FF" />
+        </shape>
+    </item>
+    <!-- Crisp electric cyan ring with obsidian center dot -->
+    <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp">
+        <shape android:shape="oval">
+            <solid android:color="#CC050508" />
+            <stroke android:width="2.2dp" android:color="#00E5FF" />
+        </shape>
+    </item>
+    <item android:left="8dp" android:top="8dp" android:right="8dp" android:bottom="8dp">
+        <shape android:shape="oval">
+            <solid android:color="#FF2EE6" />
+        </shape>
+    </item>
+</layer-list>
