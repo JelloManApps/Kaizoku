@@ -5,7 +5,7 @@
 <h1 align="center">海賊 Kaizoku — Android TV Streaming Browser</h1>
 
 <p align="center">
-  A minimalist, ultra-lightweight <strong>uBlock Origin</strong>–based Android TV web browser built on <strong>Mozilla GeckoView</strong>, featuring a Rainmeter-inspired obsidian/neon interface and automatic starred link discovery from <strong>FMHY</strong>.
+  A minimalist, ultra-lightweight <strong>uBlock Origin</strong>–based Android TV web browser built on <strong>Mozilla GeckoView</strong>.
 </p>
 
 <p align="center">
