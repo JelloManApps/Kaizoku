@@ -42,7 +42,7 @@
 
 ## About
 
-**Kaizoku** (*海賊*, Japanese for *pirate*) is a focused, single-purpose Android TV web browser built around one simple idea:
+Kaizoku is a focused, single-purpose Android TV web browser built around one simple idea:
 
 > **A fast, lightweight, TV-remote-friendly browser powered by real uBlock Origin that scrapes the starred Live TV and Live Sports sections of [Free Media Heck Yeah (FMHY)](https://fmhy.net/video) for streaming links — nothing more, nothing less.**
 
